@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<geospatial-metadata>
+  <identification>
+    <metadata-identifier>MEL-DEM-010</metadata-identifier>
+    <title>Melbourne urban elevation model</title>
+    <abstract>A fictional elevation model for demonstrating metadata about terrain and urban planning.</abstract>
+    <resource-type>Elevation model</resource-type>
+    <topic-category>Elevation</topic-category>
+    <theme-keyword>terrain</theme-keyword>
+    <place-name>Melbourne</place-name>
+    <publication-date>2023-03-01</publication-date>
+  </identification>
+  <spatial>
+    <coordinate-reference-system>EPSG:4326</coordinate-reference-system>
+    <west-bound-longitude>144</west-bound-longitude>
+    <east-bound-longitude>146</east-bound-longitude>
+    <south-bound-latitude>-39</south-bound-latitude>
+    <north-bound-latitude>-37</north-bound-latitude>
+  </spatial>
+  <temporal><start-date>2022-01-01</start-date><end-date>2022-12-31</end-date></temporal>
+  <quality><horizontal-accuracy>1</horizontal-accuracy><accuracy-unit>metres</accuracy-unit><lineage>Derived from a fictional lidar survey.</lineage></quality>
+  <contact><organisation>Example City Geospatial Unit</organisation><role>Custodian</role><email>gis@example.org</email><resource-provider></resource-provider><custodian>Example City Geospatial Unit</custodian></contact>
+</geospatial-metadata>

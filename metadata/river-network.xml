@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<geospatial-metadata>
+  <identification>
+    <metadata-identifier>VIC-HYDRO-001</metadata-identifier>
+    <title>Victorian river network</title>
+    <abstract>A sample dataset of rivers and streams across Victoria, suitable for testing catalogue search and display.</abstract>
+    <resource-type>Dataset</resource-type>
+    <topic-category>Inland waters</topic-category>
+    <theme-keyword>hydrography</theme-keyword>
+    <place-name>Victoria</place-name>
+    <publication-date>2025-06-15</publication-date>
+  </identification>
+  <spatial>
+    <coordinate-reference-system>EPSG:7844</coordinate-reference-system>
+    <west-bound-longitude>140</west-bound-longitude>
+    <east-bound-longitude>150</east-bound-longitude>
+    <south-bound-latitude>-39</south-bound-latitude>
+    <north-bound-latitude>-34</north-bound-latitude>
+  </spatial>
+  <temporal><start-date>2020-01-01</start-date><end-date>2025-01-01</end-date></temporal>
+  <quality><horizontal-accuracy>10</horizontal-accuracy><accuracy-unit>metres</accuracy-unit><lineage>Compiled from aerial imagery and survey records.</lineage></quality>
+  <contact><organisation>Example Water Agency</organisation><role>Custodian</role><email>water@example.org</email><resource-provider>Example Mapping Office</resource-provider><custodian>Example Water Agency</custodian></contact>
+</geospatial-metadata>

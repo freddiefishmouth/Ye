@@ -1,0 +1,349 @@
+:root {
+    color-scheme: light;
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: #172033;
+    background: #f3f5f8;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-width: 320px;
+    background:
+        radial-gradient(circle at top right, #e7eefc 0, transparent 30rem),
+        #f3f5f8;
+}
+
+.editor-page {
+    background: radial-gradient(circle at top right, #fff0dc 0, transparent 30rem), #f8f6f3;
+}
+
+.editor-page #app > h1::after {
+    content: "";
+    display: block;
+    width: 2.5rem;
+    height: 0.2rem;
+    margin-top: 0.45rem;
+    border-radius: 1rem;
+    background: #e89120;
+}
+
+.editor-page #app > p a { color: #99510b; }
+.editor-page .side-panel { border-top: 3px solid #e6a041; }
+.editor-page legend, .editor-page .panel-section h3 { color: #80501d; }
+.editor-page .completion-indicator progress { accent-color: #d98216; }
+.editor-page input:focus, .editor-page textarea:focus, .editor-page select:focus {
+    border-color: #c8791b;
+    box-shadow: 0 0 0 3px rgba(216, 130, 22, 0.17);
+}
+.editor-page button:focus-visible { outline-color: rgba(200, 121, 27, 0.4); }
+
+#app {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 3.5rem 2rem;
+}
+
+h1 {
+    margin: 0;
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    letter-spacing: -0.05em;
+}
+
+.tagline {
+    margin: 0.35rem 0 0;
+    color: #65738a;
+    font-size: 1.05rem;
+}
+
+.page-instructions {
+    max-width: 42rem;
+    margin: 1rem 0 2rem;
+    border: 1px solid #dce1eb;
+    border-radius: 0.75rem;
+    background: rgba(255, 255, 255, 0.65);
+    color: #42516b;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.page-instructions summary {
+    cursor: pointer;
+    padding: 0.7rem 0.85rem;
+    color: #33415c;
+    font-weight: 650;
+}
+
+.page-instructions[open] summary {
+    border-bottom: 1px solid #e5e9f0;
+}
+
+.page-instructions ol {
+    margin: 0;
+    padding: 0.8rem 1rem 0.9rem 2.35rem;
+}
+
+.form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(300px, 0.65fr);
+    align-items: start;
+    gap: 2rem;
+}
+
+.form-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.side-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    position: sticky;
+    top: 1.5rem;
+    max-height: calc(100vh - 3rem);
+    overflow-y: auto;
+    padding: 1.25rem;
+    border: 1px solid #dce1eb;
+    border-radius: 1rem;
+    background: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 12px 30px rgba(23, 32, 51, 0.08);
+    backdrop-filter: blur(10px);
+}
+
+.side-panel-title {
+    margin: 0;
+    color: #172033;
+    font-size: 1.15rem;
+    letter-spacing: -0.02em;
+}
+
+fieldset {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin: 0;
+    padding: 1.25rem;
+    border: 1px solid #dce1eb;
+    border-radius: 0.875rem;
+    background: #fff;
+    box-shadow: 0 2px 4px rgba(23, 32, 51, 0.02);
+}
+
+legend {
+    padding: 0 0.45rem;
+    color: #33415c;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.panel-section {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid #e5e9f0;
+}
+
+.panel-section h3 {
+    margin: 0;
+    color: #33415c;
+    font-size: 0.85rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.input-label {
+    color: #33415c;
+    font-size: 0.9rem;
+    font-weight: 650;
+}
+
+.required-marker {
+    color: #c22e3a;
+}
+
+.field-hint {
+    margin-top: -0.5rem;
+    color: #53627b;
+    font-size: 0.85rem;
+    line-height: 1.4;
+}
+
+input,
+textarea,
+select {
+    width: 100%;
+    border: 1px solid #cfd6e3;
+    border-radius: 0.6rem;
+    background: #fff;
+    color: #172033;
+    font: inherit;
+    padding: 0.7rem 0.8rem;
+    transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+textarea {
+    min-height: 8rem;
+    resize: vertical;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    outline: none;
+    border-color: #4e73df;
+    box-shadow: 0 0 0 3px rgba(78, 115, 223, 0.16);
+}
+
+input.is-invalid,
+textarea.is-invalid,
+select.is-invalid {
+    border-color: #d13b47;
+}
+
+.field-validation {
+    margin-top: -0.35rem;
+    color: #c22e3a;
+    font-size: 0.85rem;
+}
+
+
+
+button, .folder-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #ccd4e0;
+    border-radius: 0.6rem;
+    padding: 0.65rem 0.9rem;
+    background: #fff;
+    color: #172033;
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    line-height: 1.3;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+button:hover, .folder-button:hover { background: #f5f7fa; }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+.editor-page button { border-color: #e5bd88; background: #fff6e9; color: #76400d; }
+.editor-page button:hover { background: #ffedcf; }
+
+button:focus-visible {
+    outline: 3px solid rgba(78, 115, 223, 0.3);
+    outline-offset: 2px;
+}
+
+.form-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+}
+
+.load-status {
+    min-height: 1.25rem;
+    margin: 0;
+    color: #53627b;
+    font-size: 0.9rem;
+}
+
+.load-status.is-error {
+    color: #c22e3a;
+}
+
+.completion-indicator {
+    display: grid;
+    gap: 0.5rem;
+    padding: 0.9rem;
+    border: 1px solid #dce1eb;
+    border-radius: 0.75rem;
+    background: #fefefe;
+    color: #42516b;
+    font-size: 0.9rem;
+}
+
+.completion-indicator progress {
+    width: 100%;
+    height: 0.5rem;
+    accent-color: #466bd0;
+}
+
+#completion-text {
+    font-size: 0.85rem;
+}
+
+.xml-preview {
+    min-height: 8rem;
+    max-height: 18rem;
+    overflow: auto;
+    margin: 0;
+    padding: 1rem;
+    border: 1px solid #dce1eb;
+    border-radius: 0.75rem;
+    background: #1f2937;
+    color: #dce7ff;
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+    font-size: 0.82rem;
+    line-height: 1.55;
+    white-space: pre-wrap;
+}
+
+.preview-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.copy-preview-button {
+    width: auto;
+    padding: 0.45rem 0.65rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.04em;
+}
+
+.xml-punctuation {
+    color: #aebbd4;
+}
+
+.xml-tag-name {
+    color: #86b6ff;
+}
+
+.xml-attribute-name {
+    color: #d4a7ff;
+}
+
+.xml-attribute-value {
+    color: #a8d8a2;
+}
+
+.xml-text {
+    color: #f2f5fb;
+}
+
+@media (max-width: 760px) {
+    #app {
+        padding: 2rem 1rem;
+    }
+
+    .form {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+    }
+
+    .side-panel {
+        position: static;
+        max-height: none;
+    }
+}

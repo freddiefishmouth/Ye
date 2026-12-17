@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Metaflux Catalog</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="catalogue.css">
+    <script defer src="schema.js"></script>
+    <script defer src="catalogue.js"></script>
+</head>
+<body>
+    <main class="catalogue">
+        <a class="back-link" href="index.html">← Metaflux Editor</a>
+        <header class="catalogue-header">
+            <div>
+                <h1>Metaflux Catalog</h1>
+                <p class="catalogue-intro">Browse and search native metadata XML files from a folder on your computer.</p>
+            </div>
+            <div class="folder-control">
+                <button type="button" id="load-project-records" class="folder-button">Load project records</button>
+                <label class="folder-button" for="folder-input">Choose a folder</label>
+                <input id="folder-input" type="file" webkitdirectory multiple>
+                <label class="folder-button" for="file-input">Choose an XML file</label>
+                <input id="file-input" type="file" accept=".xml,application/xml,text/xml">
+                <span>Load published project records or choose files from your device.</span>
+            </div>
+        </header>
+        <section class="catalogue-content" aria-label="Catalogue records">
+            <div class="catalogue-toolbar">
+                <div><h2>Your records</h2><p id="catalogue-status" role="status" aria-live="polite">Choose a folder to get started.</p></div>
+                <div class="search-controls">
+                    <label class="search-label" for="catalogue-search">Search metadata</label>
+                    <div class="search-row">
+                        <input id="catalogue-search" type="search" placeholder="Title, place, keyword…" aria-describedby="search-help" disabled>
+                        <button type="button" id="clear-search" disabled>Clear</button>
+                    </div>
+                    <span id="search-help">Enter words in any order; use quotes for an exact phrase.</span>
+                </div>
+            </div>
+            <div id="catalogue-errors" class="catalogue-errors" hidden></div>
+            <div class="catalogue-layout">
+                <aside class="records-sidebar" aria-label="Metadata files">
+                    <div id="catalogue-results" class="catalogue-results"></div>
+                </aside>
+                <section id="record-detail" class="record-detail" aria-live="polite">
+                    <p class="catalogue-empty">Choose a folder, then select a record to view its metadata.</p>
+                </section>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<geospatial-metadata>
+  <identification>
+    <metadata-identifier>COAST-IMG-2024</metadata-identifier>
+    <title>Coastal aerial imagery 2024</title>
+    <abstract>Example aerial imagery covering beaches, estuaries and coastal settlements in south-eastern Australia.</abstract>
+    <resource-type>Imagery</resource-type>
+    <topic-category>Imagery</topic-category>
+    <theme-keyword>aerial photography</theme-keyword>
+    <place-name>South-eastern Australia</place-name>
+    <publication-date>2024-11-20</publication-date>
+  </identification>
+  <spatial>
+    <coordinate-reference-system>EPSG:28355</coordinate-reference-system>
+    <west-bound-longitude>143</west-bound-longitude>
+    <east-bound-longitude>149</east-bound-longitude>
+    <south-bound-latitude>-39</south-bound-latitude>
+    <north-bound-latitude>-37</north-bound-latitude>
+  </spatial>
+  <temporal><start-date>2024-02-01</start-date><end-date>2024-04-30</end-date></temporal>
+  <quality><horizontal-accuracy>2</horizontal-accuracy><accuracy-unit>metres</accuracy-unit><lineage>Orthorectified from example aerial survey imagery.</lineage></quality>
+  <contact><organisation>Example Coastal Survey</organisation><role>Publisher</role><email>imagery@example.org</email><resource-provider>Example Coastal Survey</resource-provider><custodian></custodian></contact>
+</geospatial-metadata>
