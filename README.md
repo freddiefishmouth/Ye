@@ -17,6 +17,7 @@ The editor and catalogue can be opened directly. HTML export requires a local we
 | `build_catalogue_manifest.js` | Generates the list of project XML files for the Pages build. |
 | `.gitlab-ci.yml` | Builds and publishes the static site on GitLab Pages. |
 | `schema.js` | Source metadata schema. |
+| `xml-validation.js` | Shared XML validation and file-size limits. |
 | `transformations.js` | Named transformed XML formats. |
 | `metadata-template.html` | Editable template for HTML export. |
 | `style.css` | Application styling. |
@@ -91,6 +92,8 @@ The loader accepts only XML that matches the schema structure:
 - required leaf fields may be missing or empty in a draft; the catalog marks those records incomplete.
 
 Optional source fields that are missing from loaded XML become empty controls. The source XML exporter emits every schema field, including optional empty fields.
+
+XML imports are limited to 2 MiB per file and reject document type declarations. Catalog loads are limited to 1,000 XML files; the project manifest is limited to 256 KiB. The editor and catalog share the same native XML validation, including supported select values and non-empty input types.
 
 ## Create transformed XML
 

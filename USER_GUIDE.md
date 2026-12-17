@@ -8,6 +8,8 @@ Open **Metaflux Catalog** from the editor, choose a folder, and select a record 
 
 On a hosted site, **Load project records** loads the XML files published with the project. **Choose a folder** remains available for files on your device.
 
+XML files can be up to 2 MiB each, and a catalog load can contain up to 1,000 XML files. Files with XML document type declarations are not supported.
+
 To browse a single file instead, choose **Choose an XML file**. Loading a file, folder, or project records replaces the currently displayed list.
 
 Select a record and choose **Load in editor** to open it for editing. Saving downloads an XML file; it does not update the project repository or the original local file.

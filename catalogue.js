@@ -40,25 +40,9 @@ function missingRequiredFields(fields, values, groups = []) {
     });
 }
 
-function readFields(element, fields) {
-    return Object.fromEntries(fields.map((field) => {
-        const matches = [...element.children].filter(child => child.tagName === field.name && !child.namespaceURI);
-        if (matches.length > 1) throw new Error(`Duplicate ${field.name} element`);
-        const node = matches[0];
-        if (!node) return [field.name, field.fields ? {} : ""];
-        if (node.attributes.length || (!field.fields && node.children.length)) throw new Error(`Invalid ${field.name} element`);
-        return [field.name, field.fields ? readFields(node, field.fields) : node.textContent];
-    }));
-}
-
 async function readRecord(file) {
-    const xml = await file.text();
-    const document = new DOMParser().parseFromString(xml, "application/xml");
-    if (document.querySelector("parsererror")) throw new Error("Malformed XML");
-    if (document.documentElement.tagName !== metadataSchema.root || document.documentElement.namespaceURI) {
-        throw new Error(`Expected <${metadataSchema.root}>`);
-    }
-    const data = readFields(document.documentElement, metadataSchema.fields);
+    const xml = await readLimitedFile(file);
+    const data = validateXml(xml);
     const fileName = file.webkitRelativePath || file.name;
     return { fileName, xml, data, missing: missingRequiredFields(metadataSchema.fields, data), searchText: normalizeSearch([fileName, ...searchableValues(data)].join(" ")) };
 }
@@ -247,6 +231,11 @@ async function loadRecords(files, version) {
 
 folderInput.addEventListener("change", async () => {
     const files = [...folderInput.files].filter(file => /\.xml$/i.test(file.name));
+    if (files.length > MAX_CATALOGUE_FILES) {
+        status.textContent = `Choose at most ${MAX_CATALOGUE_FILES} XML files.`;
+        folderInput.value = "";
+        return;
+    }
     const version = ++loadVersion;
     await loadRecords(files, version);
     folderInput.value = "";
@@ -269,17 +258,18 @@ projectButton.addEventListener("click", async () => {
         const manifestUrl = new URL(PROJECT_MANIFEST, document.baseURI);
         const response = await fetch(manifestUrl);
         if (!response.ok) throw new Error(`Could not load the project manifest (HTTP ${response.status}).`);
-        const entries = await response.json();
+        const entries = JSON.parse(await readLimitedResponse(response, MAX_MANIFEST_BYTES));
         if (!Array.isArray(entries) || entries.some(entry => typeof entry !== "string" || !/\.xml$/i.test(entry) || entry.split("/").some(part => !part || part === "." || part === "..") || /[\\?#:]/.test(entry))) {
             throw new Error("The project manifest must contain relative XML file paths.");
         }
+        if (entries.length > MAX_CATALOGUE_FILES) throw new Error(`The manifest lists more than ${MAX_CATALOGUE_FILES} XML files.`);
         const files = entries.map(entry => ({
             name: entry,
             async text() {
                 const fileUrl = new URL(entry.split("/").map(encodeURIComponent).join("/"), manifestUrl);
                 const fileResponse = await fetch(fileUrl);
                 if (!fileResponse.ok) throw new Error(`HTTP ${fileResponse.status}`);
-                return fileResponse.text();
+                return readLimitedResponse(fileResponse, MAX_XML_BYTES);
             }
         }));
         if (version === loadVersion) await loadRecords(files, version);

@@ -305,64 +305,6 @@ function setLoadStatus(message, isError = false) {
     status.classList.toggle("is-error", isError);
 }
 
-function validateXml(xmlText) {
-    // XML parse failures are returned as a parsererror document, not thrown.
-    const xmlDoc = new DOMParser().parseFromString(xmlText, "application/xml");
-    const parseError = xmlDoc.querySelector("parsererror");
-
-    if (parseError) {
-        throw new Error("The selected file is not valid XML.");
-    }
-
-    const root = xmlDoc.documentElement;
-
-    if (root.tagName !== metadataSchema.root || root.attributes.length > 0) {
-        throw new Error(`Expected a <${metadataSchema.root}> document with no root attributes.`);
-    }
-
-    // Validate into a separate map so a rejected file cannot partially update the form.
-    return readSchemaFields(root, metadataSchema.fields);
-}
-
-function readSchemaFields(parent, fields) {
-    const fieldsByName = new Map(fields.map((field) => [field.name, field]));
-    const values = {};
-    let previousFieldIndex = -1;
-
-    for (const node of parent.childNodes) {
-        if (node.nodeType === Node.TEXT_NODE && node.textContent.trim() === "") {
-            continue;
-        }
-
-        if (node.nodeType !== Node.ELEMENT_NODE) {
-            throw new Error("The metadata document may only contain schema fields.");
-        }
-
-        const field = fieldsByName.get(node.tagName);
-        const fieldIndex = fields.indexOf(field);
-
-        if (!field || node.attributes.length > 0) {
-            throw new Error(`Unexpected or invalid field <${node.tagName}>.`);
-        }
-
-        if (Object.hasOwn(values, field.name) || fieldIndex < previousFieldIndex) {
-            throw new Error("Each schema field may appear once and in schema order.");
-        }
-
-        if (isGroup(field)) {
-            values[field.name] = readSchemaFields(node, field.fields);
-        } else if (node.children.length > 0) {
-            throw new Error(`Unexpected or invalid field <${node.tagName}>.`);
-        } else {
-            values[field.name] = node.textContent;
-        }
-
-        previousFieldIndex = fieldIndex;
-    }
-
-    return values;
-}
-
 async function loadXmlFile(fileInput) {
     const [file] = fileInput.files;
 
@@ -371,7 +313,7 @@ async function loadXmlFile(fileInput) {
     }
 
     try {
-        const values = validateXml(await file.text());
+        const values = validateXml(await readLimitedFile(file));
 
         // Missing optional elements become empty controls.
         setFormValues(metadataSchema.fields, values);
@@ -396,8 +338,7 @@ async function loadTransformedXml(fileInput) {
         if (!transformation.reverse) {
             throw new Error(`Import is not available for ${transformation.label}.`);
         }
-        const xml = new DOMParser().parseFromString(await file.text(), "application/xml");
-        if (xml.querySelector("parsererror")) throw new Error("The selected file is not valid XML.");
+        const xml = parseSafeXml(await readLimitedFile(file));
         const values = transformation.reverse(xml);
         const changed = getImportChanges(metadataSchema.fields, values);
         if (!changed.length) {
